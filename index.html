@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장학메이트 — 내 상황에 딱! 맞는 장학금 찾기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">🎓 장학<span>메이트</span></div>
+    <div class="nav-right">중고생 · 대학생 · 대학원생 · 사회초년생 모두 환영!</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">장학금 맞춤 검색 서비스</span>
+      <h1>장학금,<br>옆에서 <em>딱!</em> 챙겨드려요</h1>
+      <p class="sub">신분 · 소득 · 성적 · 지역 · 전공만 고르면<br>나에게 맞는 장학금만 30초 만에 모아줘요.</p>
+      <div class="stats">
+        <div class="stat"><b id="stat-total">-</b><span>수록 장학금</span></div>
+        <div class="stat"><b id="stat-open">-</b><span>지금 신청 가능</span></div>
+        <div class="stat"><b id="stat-org">-</b><span>함께하는 기관</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="mascot" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="장학메이트 마스코트: 학사모를 쓴 동전 캐릭터">
+        <!-- 팔 -->
+        <path d="M54 118 Q38 108 33 92" stroke="#3B3128" stroke-width="5" stroke-linecap="round"/>
+        <path d="M166 118 Q182 112 188 96" stroke="#3B3128" stroke-width="5" stroke-linecap="round"/>
+        <!-- 동전 몸통 -->
+        <circle cx="110" cy="128" r="58" fill="#FFD93D" stroke="#3B3128" stroke-width="5"/>
+        <circle cx="110" cy="128" r="46" fill="none" stroke="#F5B800" stroke-width="3" stroke-dasharray="6 8"/>
+        <!-- 얼굴 -->
+        <circle cx="92" cy="122" r="6" fill="#3B3128"/>
+        <circle cx="128" cy="122" r="6" fill="#3B3128"/>
+        <circle cx="94.5" cy="119.5" r="2" fill="#fff"/>
+        <circle cx="130.5" cy="119.5" r="2" fill="#fff"/>
+        <path d="M96 138 Q110 150 124 138" stroke="#3B3128" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="79" cy="133" rx="7" ry="4.5" fill="#FF9F68" opacity=".8"/>
+        <ellipse cx="141" cy="133" rx="7" ry="4.5" fill="#FF9F68" opacity=".8"/>
+        <!-- 학사모 -->
+        <path d="M110 40 L168 62 L110 84 L52 62 Z" fill="#46538A" stroke="#3B3128" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M88 69 v15 c0 7 44 7 44 0 V69" fill="#5A6AA6" stroke="#3B3128" stroke-width="4"/>
+        <line x1="168" y1="62" x2="168" y2="88" stroke="#3B3128" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="168" cy="94" r="6.5" fill="#FF8A00" stroke="#3B3128" stroke-width="3.5"/>
+        <!-- 반짝이 -->
+        <path d="M38 36 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#FF8A00"/>
+        <path d="M186 152 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#6BCB77"/>
+      </svg>
+      <span class="sticker st1">💸</span>
+      <span class="sticker st2">📚</span>
+      <span class="sticker st3">✨</span>
+    </div>
+  </div>
+
+  <!-- 맞춤 검색 패널 -->
+  <div class="panel">
+    <h2>🔍 내 상황 알려주기</h2>
+    <p class="hint">조건을 고를수록 더 정확하게 찾아줘요. 모르는 항목은 '무관'으로 두면 OK!</p>
+    <div class="filter-grid">
+      <div class="field">
+        <label>🧑‍🎓 신분</label>
+        <select id="f-target">
+          <option value="전체">전체</option>
+          <option value="중고등학생">중·고등학생</option>
+          <option value="대학생" selected>대학생</option>
+          <option value="대학원생">대학원생</option>
+          <option value="사회초년생">사회초년생·취준생</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>🏠 학자금 지원구간 (소득분위)</label>
+        <select id="f-income">
+          <option value="무관">모름 / 무관</option>
+          <option value="0">기초·차상위</option>
+          <option value="1">1구간</option><option value="2">2구간</option>
+          <option value="3">3구간</option><option value="4">4구간</option>
+          <option value="5">5구간</option><option value="6">6구간</option>
+          <option value="7">7구간</option><option value="8">8구간</option>
+          <option value="9">9구간</option><option value="10">10구간</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>📝 직전 학기 평점 (4.5 만점)</label>
+        <input type="number" id="f-grade" min="0" max="4.5" step="0.1" placeholder="예: 3.5 (비우면 무관)">
+      </div>
+      <div class="field">
+        <label>📍 거주 지역 (본인 또는 부모)</label>
+        <select id="f-region"><option value="전체">전체</option></select>
+      </div>
+      <div class="field">
+        <label>🔬 전공 계열</label>
+        <select id="f-major"></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-match">내 장학금 딱! 찾기</button>
+      <button class="btn btn-ghost" id="btn-reset">다시 고르기</button>
+    </div>
+  </div>
+
+  <!-- 맞춤 결과 -->
+  <section class="block" id="match-result">
+    <div class="block-head">
+      <h2>✨ 메이트가 골라준 장학금</h2>
+      <span class="count-badge" id="match-count">0개</span>
+    </div>
+    <div class="cards" id="match-cards"></div>
+  </section>
+
+  <!-- 전체 목록 -->
+  <section class="block">
+    <div class="block-head">
+      <h2>🎁 전체 장학금 구경하기</h2>
+      <span class="count-badge" id="list-count">0개</span>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="장학금명, 기관명으로 검색 (예: 롯데, 근로, 교환)">
+      <select id="f-cat">
+        <option value="전체">전체 유형</option>
+        <option value="국가">국가</option>
+        <option value="기업·재단">기업·재단</option>
+        <option value="지자체">지자체</option>
+        <option value="교내">교내</option>
+      </select>
+      <select id="f-sort">
+        <option value="dday">마감 임박순</option>
+        <option value="amount">지원금액 높은순</option>
+        <option value="latest">최신 등록순</option>
+      </select>
+    </div>
+    <div class="cards" id="list-cards"></div>
+    <p class="notice">⚠️ 모든 정보는 참고용이에요. 실제 지원 전에는 꼭 <b>주최 기관의 공식 공고문</b>을 확인해 주세요. 모집 시기는 해마다 조금씩 바뀔 수 있어요.</p>
+  </section>
+
+</main>
+
+
+<section class="contact container" id="contact">
+  <div class="contact-card">
+    <h2>💬 문의 · 건의</h2>
+    <p class="hint">잘못된 정보, 빠진 장학금, 기능 아이디어 모두 환영해요!</p>
+    <form id="contact-form" action="https://formsubmit.co/kimsw0934@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="[장학메이트] 문의가 도착했어요">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field">
+        <label>이름 (선택)</label>
+        <input type="text" name="name" placeholder="홍길동">
+      </div>
+      <div class="field">
+        <label>답변 받을 이메일 (선택)</label>
+        <input type="email" name="email" placeholder="answer@example.com">
+      </div>
+      <div class="field">
+        <label>문의 유형</label>
+        <select name="type">
+          <option>정보 오류 제보</option>
+          <option>장학금 추가 요청</option>
+          <option>기능 건의</option>
+          <option>기타 문의</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>내용 *</label>
+        <textarea name="message" rows="5" required placeholder="어떤 장학금인지, 무엇이 문제인지 알려주세요."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">문의 보내기</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-logo">🎓 장학<span>메이트</span></div>
+    <p>시제품(MVP) 버전 · 장학금 정보 요약 제공, 최종 정보는 각 주최 기관 공고가 기준이에요.</p>
+  </div>
+</footer>
+
+<!-- 상세 모달 -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="close" id="modal-close">✕</button>
+    <span class="dday" id="modal-dday"></span>
+    <h3 id="modal-title" style="margin-top:10px"></h3>
+    <div class="org" id="modal-org"></div>
+    <div id="modal-body"></div>
+    <a class="go" id="modal-link" href="#" target="_blank" rel="noopener">공식 사이트에서 공고 확인하기 →</a>
+    <a class="fallback" id="modal-fallback" href="#" target="_blank" rel="noopener">🔎 공식 사이트가 안 열리나요? 네이버에서 검색하기</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
