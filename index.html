@@ -1,67 +1,198 @@
-🎓 장학메이트
-중고생 · 대학생 · 대학원생 · 사회초년생 모두 환영!
-장학금 맞춤 검색 서비스
-장학금, 옆에서 딱! 챙겨드려요
-신분 · 소득 · 성적 · 지역 · 전공만 고르면 나에게 맞는 장학금만 30초 만에 모아줘요.
--수록 장학금
--지금 신청 가능
--함께하는 기관
-💸 📚 ✨
-🔍 내 상황 알려주기
-조건을 고를수록 더 정확하게 찾아줘요. 모르는 항목은 '무관'으로 두면 OK!
-🧑‍🎓 신분
-          전체
-          중·고등학생
-          대학생
-          대학원생
-          사회초년생·취준생
-        
-🏠 학자금 지원구간 (소득분위)
-          모름 / 무관
-          기초·차상위
-          1구간2구간
-          3구간4구간
-          5구간6구간
-          7구간8구간
-          9구간10구간
-        
-📝 직전 학기 평점 (4.5 만점)
-📍 거주 지역 (본인 또는 부모) 전체
-🔬 전공 계열
-내 장학금 딱! 찾기 다시 고르기
-✨ 메이트가 골라준 장학금
-0개
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장학메이트 — 내 상황에 딱! 맞는 장학금 찾기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-🎁 전체 장학금 구경하기
-0개
-        전체 유형
-        국가
-        기업·재단
-        지자체
-        교내
-      
-        마감 임박순
-        지원금액 높은순
-        최신 등록순
-      
+  <header>
+    <div class="container nav">
+      <div class="logo">🎓 장학<span>메이트</span></div>
+      <div class="nav-right">중고생 · 대학생 · 대학원생 · 사회초년생 모두 환영!</div>
+    </div>
+  </header>
 
-⚠️ 모든 정보는 참고용이에요. 실제 지원 전에는 꼭 주최 기관의 공식 공고문을 확인해 주세요. 모집 시기는 해마다 조금씩 바뀔 수 있어요.
-💬 문의 · 건의
-잘못된 정보, 빠진 장학금, 기능 아이디어 모두 환영해요!
-이름 (선택)
-답변 받을 이메일 (선택)
-문의 유형
-          정보 오류 제보
-          장학금 추가 요청
-          기능 건의
-          기타 문의
-        
-내용 *
-문의 보내기
-🎓 장학메이트
-시제품(MVP) 버전 · 장학금 정보 요약 제공, 최종 정보는 각 주최 기관 공고가 기준이에요.
-✕
+  <main class="container">
 
+    <!-- 히어로 -->
+    <div class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">장학금 맞춤 검색 서비스</span>
+        <h1>장학금,<br>옆에서 <em>딱!</em> 챙겨드려요</h1>
+        <p class="sub">신분 · 소득 · 성적 · 지역 · 전공만 고르면<br>나에게 맞는 장학금만 30초 만에 모아줘요.</p>
+        <div class="stats">
+          <div class="stat"><b id="stat-total">-</b><span>수록 장학금</span></div>
+          <div class="stat"><b id="stat-open">-</b><span>지금 신청 가능</span></div>
+          <div class="stat"><b id="stat-org">-</b><span>함께하는 기관</span></div>
+        </div>
+      </div>
+      <!-- 마스코트: 학사모 쓴 동전 캐릭터 -->
+      <div class="mascot" aria-label="장학메이트 마스코트: 학사모를 쓴 동전 캐릭터">
+        <div class="coin">
+          <div class="cap"></div>
+          <div class="tassel"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="cheek left"></div>
+          <div class="cheek right"></div>
+          <div class="mouth"></div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+        </div>
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✦</span>
+        <span class="sparkle s3">✦</span>
+        <span class="floaty f1">💸</span>
+        <span class="floaty f2">📚</span>
+        <span class="floaty f3">✨</span>
+      </div>
+    </div>
 
+    <!-- 맞춤 검색 패널 -->
+    <div class="panel">
+      <h2>🔍 내 상황 알려주기</h2>
+      <p class="hint">조건을 고를수록 더 정확하게 찾아줘요. 모르는 항목은 '무관'으로 두면 OK!</p>
+      <div class="filter-grid">
+        <div class="field">
+          <label>🧑‍🎓 신분</label>
+          <select id="f-target">
+            <option value="전체">전체</option>
+            <option value="중고등학생">중·고등학생</option>
+            <option value="대학생" selected>대학생</option>
+            <option value="대학원생">대학원생</option>
+            <option value="사회초년생">사회초년생·취준생</option>
+          </select>
+        </div>
+        <div class="field" id="field-income">
+          <label>🏠 학자금 지원구간 (소득분위)</label>
+          <select id="f-income">
+            <option value="무관">모름 / 무관</option>
+            <option value="0">기초·차상위</option>
+            <option value="1">1구간</option><option value="2">2구간</option>
+            <option value="3">3구간</option><option value="4">4구간</option>
+            <option value="5">5구간</option><option value="6">6구간</option>
+            <option value="7">7구간</option><option value="8">8구간</option>
+            <option value="9">9구간</option><option value="10">10구간</option>
+          </select>
+        </div>
+        <div class="field" id="field-grade">
+          <label>📝 직전 학기 평점 (4.5 만점)</label>
+          <input type="number" id="f-grade" min="0" max="4.5" step="0.1" placeholder="예: 3.5 (비우면 무관)">
+        </div>
+        <div class="field">
+          <label>📍 거주 지역 (본인 또는 부모)</label>
+          <select id="f-region"></select>
+        </div>
+        <div class="field" id="field-major">
+          <label>🔬 전공 계열</label>
+          <select id="f-major"></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-match">내 장학금 딱! 찾기</button>
+        <button class="btn btn-ghost" id="btn-reset">다시 고르기</button>
+      </div>
+    </div>
 
-공식 사이트에서 공고 확인하기 → 🔎 공식 사이트가 안 열리나요? 네이버에서 검색하기
+    <!-- 맞춤 검색 결과 -->
+    <div class="results" id="match-section">
+      <h2>✨ 메이트가 골라준 장학금</h2>
+      <p class="count" id="match-count"></p>
+      <div class="grid" id="match-list"></div>
+    </div>
+
+    <!-- 전체 목록 -->
+    <div class="results">
+      <h2>🎁 전체 장학금 구경하기</h2>
+      <p class="count" id="list-count"></p>
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="장학금명, 기관명으로 검색...">
+        <select id="f-cat">
+          <option value="전체">전체 유형</option>
+          <option value="국가">🏛️ 국가</option>
+          <option value="기업·재단">🏢 기업·재단</option>
+          <option value="지자체">📍 지자체</option>
+          <option value="교내">🏫 교내</option>
+        </select>
+        <select id="f-sort">
+          <option value="deadline">마감 임박순</option>
+          <option value="amount">지원금액 높은순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+      <div class="grid" id="list"></div>
+    </div>
+
+    <div class="notice">
+      ⚠️ 모든 정보는 참고용이에요. 실제 지원 전에는 꼭 <b>주최 기관의 공식 공고문</b>을 확인해 주세요. 모집 시기는 해마다 조금씩 바뀔 수 있어요.
+    </div>
+
+  </main>
+
+  <!-- 상세 모달 -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modal-name"></h3>
+        <button class="close" id="modal-close">✕</button>
+      </div>
+      <p class="org" id="modal-org"></p>
+      <div class="tags" id="modal-tags"></div>
+      <div class="rows" id="modal-body"></div>
+      <a class="go" id="modal-link" href="#" target="_blank" rel="noopener">공식 사이트에서 공고 확인하기 →</a>
+      <a class="fallback" id="modal-fallback" href="#" target="_blank" rel="noopener">🔎 공식 사이트가 안 열리나요? 네이버에서 검색하기</a>
+    </div>
+  </div>
+
+  <!-- 문의 섹션 -->
+  <section class="contact container" id="contact">
+    <div class="contact-card">
+      <h2>💬 문의 · 건의</h2>
+      <p class="hint">잘못된 정보, 빠진 장학금, 기능 아이디어 모두 환영해요!</p>
+      <form id="contact-form" action="https://formsubmit.co/kimsw0934@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="[장학메이트] 문의가 도착했어요">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="field">
+          <label>이름 (선택)</label>
+          <input type="text" name="name" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label>답변 받을 이메일 (선택)</label>
+          <input type="email" name="email" placeholder="answer@example.com">
+        </div>
+        <div class="field">
+          <label>문의 유형</label>
+          <select name="type">
+            <option>정보 오류 제보</option>
+            <option>장학금 추가 요청</option>
+            <option>기능 건의</option>
+            <option>기타 문의</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>내용 *</label>
+          <textarea name="message" rows="5" required placeholder="어떤 장학금인지, 무엇이 문제인지 알려주세요."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">문의 보내기</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-logo">🎓 장학<span>메이트</span></div>
+      <div>시제품(MVP) 버전 · 장학금 정보 요약 제공, 최종 정보는 각 주최 기관 공고가 기준이에요.</div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
