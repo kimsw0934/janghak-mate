@@ -33,14 +33,14 @@ button { font-family: inherit; cursor: pointer; }
 .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 h1, h2, .logo, .btn, .count-badge, .stat b, .foot-logo, .modal .go { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; }
 
-/* ---------- �ㅻ뜑 ---------- */
+/* ---------- 헤더 ---------- */
 header { position: sticky; top: 0; z-index: 50; background: rgba(255,248,238,.93); backdrop-filter: blur(10px); border-bottom: 2.5px solid var(--ink); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { font-size: 25px; letter-spacing: .5px; }
 .logo span { color: var(--brand); }
 .nav-right { font-size: 13px; font-weight: 600; color: var(--muted); }
 
-/* ---------- �덉뼱濡� ---------- */
+/* ---------- 히어로 ---------- */
 .hero { display: flex; align-items: center; gap: 36px; padding: 58px 0 42px; }
 .hero-text { flex: 1.15; }
 .eyebrow {
@@ -72,7 +72,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,248,238,.93
 .st2 { bottom: 10%; left: 14%; animation-delay: .9s; font-size: 30px; }
 .st3 { top: 14%; right: 6%; animation-delay: 1.4s; font-size: 28px; }
 
-/* ---------- �꾪꽣 �⑤꼸 ---------- */
+/* ---------- 필터 패널 ---------- */
 .panel {
   background: var(--card); border: 2.5px solid var(--ink); border-radius: 24px;
   box-shadow: 6px 6px 0 var(--brand); padding: 28px 28px 24px;
@@ -98,7 +98,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,248,238,.93
 .btn-ghost { background: #fff; color: var(--muted); box-shadow: 4px 4px 0 var(--line); font-family: "Pretendard", sans-serif; font-weight: 700; font-size: 15px; }
 .btn-ghost:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--line); }
 
-/* ---------- �뱀뀡 怨듯넻 ---------- */
+/* ---------- 섹션 공통 ---------- */
 section.block { margin: 52px 0; }
 .block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .block-head h2 { font-size: 27px; }
@@ -108,7 +108,7 @@ section.block { margin: 52px 0; }
   padding: 4px 16px; border-radius: 999px;
 }
 
-/* ---------- 移대뱶 ---------- */
+/* ---------- 카드 ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
 .card {
   background: var(--card); border: 2.5px solid var(--line); border-radius: var(--radius);
@@ -132,7 +132,7 @@ section.block { margin: 52px 0; }
 .dday.cycle { background: #F7F0E3; color: var(--muted); }
 .dday.closed { background: #F1EDE6; color: #BBB2A2; text-decoration: line-through; }
 
-/* ---------- �뺣젹/寃��� 諛� ---------- */
+/* ---------- 정렬/검색 바 ---------- */
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .toolbar input[type="search"] {
   flex: 1; min-width: 180px; padding: 11px 15px; border: 2.5px solid var(--ink); border-radius: 12px;
@@ -141,7 +141,7 @@ section.block { margin: 52px 0; }
 .toolbar input[type="search"]:focus { outline: none; box-shadow: 3px 3px 0 var(--brand-soft); }
 .toolbar select { padding: 11px 12px; border: 2.5px solid var(--ink); border-radius: 12px; font-size: 13.5px; font-weight: 700; font-family: inherit; background: #fff; color: var(--ink); }
 
-/* ---------- 鍮� �곹깭 ---------- */
+/* ---------- 빈 상태 ---------- */
 .empty {
   text-align: center; padding: 56px 20px; background: var(--card);
   border: 2.5px dashed #D8C9AE; border-radius: var(--radius);
@@ -149,7 +149,7 @@ section.block { margin: 52px 0; }
 }
 .empty b { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 20px; color: var(--ink); margin-bottom: 6px; }
 
-/* ---------- 紐⑤떖 ---------- */
+/* ---------- 모달 ---------- */
 .modal-overlay { position: fixed; inset: 0; background: rgba(59,49,40,.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
 .modal-overlay.show { display: flex; }
 .modal {
@@ -179,7 +179,7 @@ section.block { margin: 52px 0; }
 }
 .match-reason b { display: block; margin-bottom: 2px; }
 
-/* ---------- �덈궡/�명꽣 ---------- */
+/* ---------- 안내/푸터 ---------- */
 .notice {
   background: var(--yellow-soft); border: 2.5px dashed #D9B84A; color: #8A6A1F;
   font-size: 13px; font-weight: 600; border-radius: 14px; padding: 14px 18px; margin: 40px 0 0;
@@ -201,7 +201,7 @@ footer p { color: var(--muted); font-size: 12.5px; font-weight: 600; }
 }
 
 
-/* ---------- 臾몄쓽 �� ---------- */
+/* ---------- 문의 폼 ---------- */
 .contact { margin-top: 36px; }
 .contact-card {
   background: #FFFDF7; border: 3px solid #3B3128; border-radius: 22px;
@@ -217,7 +217,7 @@ footer p { color: var(--muted); font-size: 12.5px; font-weight: 600; }
 .contact-card .field label { font-weight: 700; font-size: 14px; }
 .contact-card .btn { justify-self: start; }
 
-/* ---------- �곸꽭李� ��泥� 寃��� 留곹겕 ---------- */
+/* ---------- 상세창 대체 검색 링크 ---------- */
 .fallback {
   display: block; margin-top: 12px; text-align: center; font-size: 14px;
   color: #3B3128; text-decoration: underline; text-underline-offset: 3px;
